@@ -7124,3 +7124,33 @@ html.ovs-has-cursor * {
         padding: 20px;
     }
 }
+
+
+/* Disable sticky hero & finale scroll-jacking on mobile to prevent viewport shake */
+@media (max-width: 819px) {
+    .ovs-hero {
+        height: auto;
+    }
+
+    .ovs-stage {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        padding: 112px 0 88px;
+    }
+
+    .ovs-fin {
+        height: auto;
+    }
+
+    .ovs-fin-stage {
+        position: relative;
+        height: auto;
+        min-height: 520px;
+        padding: 84px 0;
+    }
+
+    .ovs-window {
+        clip-path: none;
+    }
+}

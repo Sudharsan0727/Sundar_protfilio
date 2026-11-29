@@ -84,7 +84,10 @@ export type {
   OvsStep,
 }
 
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger)
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger)
+  ScrollTrigger.config({ ignoreMobileResize: true })
+}
 
 const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
@@ -377,37 +380,39 @@ export default function OverstoryStudioLanding({
           }
           if (heroReady.current) heroIn.current()
 
-          /* 2. rise: scroll lifts you through canopy into open sky */
-          const rise = gsap.timeline({
-            scrollTrigger: { trigger: heroEl, start: "top top", end: "bottom bottom", scrub: 0.9 },
-          })
-          const zs = [1.55, 1.95, 2.6, 3.6]
-          const rs = [2, -3, 5, -9]
-          if (photoMode) {
+          /* 2. rise: scroll lifts you through canopy into open sky (desktop only to prevent mobile sticky shake) */
+          if (wide) {
+            const rise = gsap.timeline({
+              scrollTrigger: { trigger: heroEl, start: "top top", end: "bottom bottom", scrub: 0.9 },
+            })
+            const zs = [1.55, 1.95, 2.6, 3.6]
+            const rs = [2, -3, 5, -9]
+            if (photoMode) {
+              rise
+                .to(heroZoom[0], { scale: 2.5, rotate: 6, ease: "power2.in", duration: 1 }, 0)
+                .fromTo(heroZoom[1], { scale: 1.04, opacity: 0 }, { scale: 3.6, opacity: 1, ease: "power2.in", duration: 0.7 }, 0.04)
+                .to(heroZoom[1], { opacity: 0, ease: "none", duration: 0.25 }, 0.74)
+            } else {
+              heroZoom.forEach((z, i) => rise.to(z, { scale: zs[i], rotate: rs[i], ease: "power2.in", duration: 1 }, 0))
+              rise.to(q("[data-hero] [data-sky] canvas"), { scale: 1.22, ease: "none", duration: 1 }, 0)
+            }
             rise
-              .to(heroZoom[0], { scale: 2.5, rotate: 6, ease: "power2.in", duration: 1 }, 0)
-              .fromTo(heroZoom[1], { scale: 1.04, opacity: 0 }, { scale: 3.6, opacity: 1, ease: "power2.in", duration: 0.7 }, 0.04)
-              .to(heroZoom[1], { opacity: 0, ease: "none", duration: 0.25 }, 0.74)
-          } else {
-            heroZoom.forEach((z, i) => rise.to(z, { scale: zs[i], rotate: rs[i], ease: "power2.in", duration: 1 }, 0))
-            rise.to(q("[data-hero] [data-sky] canvas"), { scale: 1.22, ease: "none", duration: 1 }, 0)
+              .to(
+                q("[data-hero] .ovs-copy"),
+                {
+                  y: () => -window.innerHeight * 0.16,
+                  scale: 0.92,
+                  autoAlpha: 0,
+                  filter: "blur(10px)",
+                  ease: "power1.in",
+                  duration: 0.5,
+                },
+                0.05,
+              )
+              .to(q("[data-hero] .ovs-cue"), { autoAlpha: 0, duration: 0.1 }, 0)
+              .fromTo(q("[data-hero] .ovs-veil"), { yPercent: 50 }, { yPercent: -50, ease: "power1.inOut", duration: 0.55 }, 0.45)
+              .fromTo(q("[data-hero] .ovs-above"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.62)
           }
-          rise
-            .to(
-              q("[data-hero] .ovs-copy"),
-              {
-                y: () => -window.innerHeight * 0.16,
-                scale: 0.92,
-                autoAlpha: 0,
-                filter: "blur(10px)",
-                ease: "power1.in",
-                duration: 0.5,
-              },
-              0.05,
-            )
-            .to(q("[data-hero] .ovs-cue"), { autoAlpha: 0, duration: 0.1 }, 0)
-            .fromTo(q("[data-hero] .ovs-veil"), { yPercent: 50 }, { yPercent: -50, ease: "power1.inOut", duration: 0.55 }, 0.45)
-            .fromTo(q("[data-hero] .ovs-above"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.62)
 
           /* pointer parallax and gust */
           if (fine) {
@@ -583,9 +588,9 @@ export default function OverstoryStudioLanding({
               )
           }
 
-          /* 7. finale canopy drop */
+          /* 7. finale canopy drop (desktop only to prevent mobile sticky shake) */
           const fin = q("[data-fin]")[0] as HTMLElement | undefined
-          if (fin) {
+          if (fin && wide) {
             const tl = gsap.timeline({
               scrollTrigger: { trigger: fin, start: "top 75%", end: "bottom bottom", scrub: 0.9 },
             })
