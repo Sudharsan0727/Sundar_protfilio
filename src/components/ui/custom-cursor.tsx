@@ -8,6 +8,7 @@ function getContextLabel(target: HTMLElement | null): string | null {
   const card = target.closest(".ovs-ads-stage, .ovs-testi-card, .ovs-proj-card")
   if (card && !target.closest("a, button")) return "View"
   if (target.closest('a, button, [role="button"], [role="tab"], [role="radio"], label')) return "Click"
+  if (target.closest(".ovs-showcase") && !target.closest(".ovs-showcase-cards")) return "View All Projects"
   return null
 }
 

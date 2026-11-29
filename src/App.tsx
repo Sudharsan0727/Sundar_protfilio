@@ -137,6 +137,17 @@ export default function App() {
                 ×
               </button>
             </div>
+             <a
+              href="https://wa.me/919345841519?text=Hi%20VayalCode%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whatsapp-menu-item"
+              onClick={() => setWaOpen(false)}
+            >
+              <span className="whatsapp-menu-dot" aria-hidden="true" />
+              <span className="whatsapp-menu-num">+91 93458 41519</span>
+              <span className="whatsapp-menu-arrow" aria-hidden="true">↗</span>
+            </a>
             <a
               href="https://wa.me/916374463248?text=Hi%20VayalCode%2C%20I%27d%20like%20to%20discuss%20a%20project."
               target="_blank"
@@ -148,17 +159,7 @@ export default function App() {
               <span className="whatsapp-menu-num">+91 63744 63248</span>
               <span className="whatsapp-menu-arrow" aria-hidden="true">↗</span>
             </a>
-            <a
-              href="https://wa.me/919345841519?text=Hi%20VayalCode%2C%20I%27d%20like%20to%20discuss%20a%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whatsapp-menu-item"
-              onClick={() => setWaOpen(false)}
-            >
-              <span className="whatsapp-menu-dot" aria-hidden="true" />
-              <span className="whatsapp-menu-num">+91 93458 41519</span>
-              <span className="whatsapp-menu-arrow" aria-hidden="true">↗</span>
-            </a>
+
           </div>
         ) : null}
 

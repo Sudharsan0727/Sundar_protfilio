@@ -108,12 +108,22 @@ export function ShowcaseSection({ onAllProjectsClick }: ShowcaseSectionProps) {
 
   const titleWords = ["Featured", "Client", "Websites"]
 
+  const handleSectionClick = (e: React.MouseEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null
+    if (!target) return
+    if (target.closest('.ovs-showcase-cards, a, button, [role="button"], [role="tab"], [role="radio"], label')) {
+      return
+    }
+    onAllProjectsClick?.(e)
+  }
+
   return (
     <section
       ref={sectionRef}
       id="showcase"
       className="ovs-sec ovs-showcase"
       data-sec="showcase"
+      onClick={handleSectionClick}
     >
       <div className="ovs-showcase-glow" aria-hidden="true" />
 
@@ -146,7 +156,9 @@ export function ShowcaseSection({ onAllProjectsClick }: ShowcaseSectionProps) {
 
         {/* Centered Interactive Card Stack Container */}
         <div ref={cardsRef} className="ovs-showcase-stage">
-          <CardStackDemoPage />
+          <div className="ovs-showcase-cards">
+            <CardStackDemoPage />
+          </div>
           <div ref={ctaRef} className="ovs-showcase-cta">
             <Magnet
               className="ovs-btn ovs-btn-lime ovs-btn-xl cursor-pointer"

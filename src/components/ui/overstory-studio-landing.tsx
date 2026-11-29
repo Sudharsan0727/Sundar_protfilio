@@ -42,6 +42,7 @@ import { QuotesSection } from "../landing/sections/QuotesSection"
 import { ServicesSection } from "../landing/sections/ServicesSection"
 import { ResponsiveSection } from "../landing/sections/ResponsiveSection"
 import { ShowcaseSection } from "../landing/sections/ShowcaseSection"
+import { WhyVayalCodeSection } from "../landing/sections/WhyVayalCodeSection"
 import {
   OverstoryStudioLandingProps,
   OvsCase,
@@ -762,9 +763,6 @@ export default function OverstoryStudioLanding({
         {/* ------------------------------------------------------- meta ads */}
         <MetaAdsSection onCtaClick={go("#contact")} />
 
-        {/* --------------------------------------------------- responsive */}
-        <ResponsiveSection uid={uid} onContactClick={go("#contact")} />
-
         {/* ----------------------------------------------------------- 3D Card Stack Showcase */}
         <ShowcaseSection
           onAllProjectsClick={(e) => {
@@ -776,6 +774,9 @@ export default function OverstoryStudioLanding({
             }
           }}
         />
+
+        {/* --------------------------------------------------- responsive */}
+        <ResponsiveSection uid={uid} onContactClick={go("#contact")} />
 
         {/* -------------------------------------------------------- process */}
         {pr ? (
@@ -794,6 +795,9 @@ export default function OverstoryStudioLanding({
           photo={photo}
           onBookCall={onBook ? book("shade") : undefined}
         />
+
+        {/* ------------------------------------------------- why vayalcode */}
+        <WhyVayalCodeSection onContactClick={go("#contact")} />
 
         {/* --------------------------------------------------- testimonials */}
         <TestimonialsSection onReviewClick={go("#contact")} />
