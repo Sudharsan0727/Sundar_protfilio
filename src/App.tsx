@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect, useState } from "react"
 import OverstoryStudioLanding from "@/components/ui/overstory-studio-landing"
 import { CustomCursor } from "@/components/ui/custom-cursor"
+import { Preloader } from "@/components/ui/preloader"
 import "./App.css"
 
 const AllProjectsPage = React.lazy(() =>
@@ -67,6 +68,7 @@ export default function App() {
 
   return (
     <div className="app-root">
+      <Preloader />
       <CustomCursor />
       {/* Floating WhatsApp button + 2-number selector (right side center) */}
       <div className="whatsapp-wrap" ref={waWrapRef}>

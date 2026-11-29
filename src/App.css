@@ -274,3 +274,58 @@
     font-size: 11px;
   }
 }
+
+
+/* Webcros-inspired VayalCode Splash Preloader */
+.vc-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #f4f6f0;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+}
+
+.vc-splash-lockup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  will-change: transform;
+}
+
+.vc-splash-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.vc-splash-mark-img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.vc-splash-word {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.vc-splash-letter {
+  display: inline-block;
+  font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.8px;
+  line-height: 22px;
+  color: #10150d;
+}
+
+.vc-splash-letter.is-accent {
+  color: #3f7a18;
+}
