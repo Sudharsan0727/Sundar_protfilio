@@ -5,7 +5,7 @@ function getContextLabel(target: HTMLElement | null): string | null {
   if (target.closest("input, textarea, select")) return "Type"
   const liveBtn = target.closest('.ovs-cs-livebtn, .ovs-proj-media, .ovs-proj-visit, a[target="_blank"]')
   if (liveBtn) return "Open ↗"
-  const card = target.closest(".ovs-ads-stage, .ovs-testi-card, .ovs-proj-card, .ovs-cl-card")
+  const card = target.closest(".ovs-ads-stage, .ovs-testi-card, .ovs-proj-card")
   if (card && !target.closest("a, button")) return "View"
   if (target.closest('a, button, [role="button"], [role="tab"], [role="radio"], label')) return "Click"
   return null
@@ -77,7 +77,9 @@ export function CustomCursor() {
     const tick = () => {
       pillX += (mouseX - pillX) * 0.22
       pillY += (mouseY - pillY) * 0.22
-      pill.style.transform = `translate3d(${pillX + 24}px, ${pillY + 24}px, 0)`
+      const flipX = pillX + 110 > window.innerWidth
+      const offsetX = flipX ? -(pill.offsetWidth + 16) : 24
+      pill.style.transform = `translate3d(${pillX + offsetX}px, ${pillY + 24}px, 0)`
       rafId = window.requestAnimationFrame(tick)
     }
 

@@ -18,7 +18,6 @@ import completeCareLogo from "../../Img/Clients_logos/completecare.webp"
 import dacLogo from "../../Img/Clients_logos/dac.webp"
 import hahaToysLogo from "../../Img/Clients_logos/haha-toys.webp"
 import indianMountainRoversLogo from "../../Img/Clients_logos/indian-mountain-rovers.webp"
-import mjsTradersLogo from "../../Img/Clients_logos/mjstraders.webp"
 import pocketShopLogo from "../../Img/Clients_logos/pocketshop.webp"
 import rmkLogo from "../../Img/Clients_logos/rmk.webp"
 import sparoLogo from "../../Img/Clients_logos/sparo.webp"
@@ -77,13 +76,6 @@ export const DEFAULT_LOGOS: OvsLogo[] = [
     type: "sans",
     sector: "Travel & Expeditions",
     image: indianMountainRoversLogo,
-  },
-  {
-    name: "MJS Traders",
-    mark: "knot",
-    type: "sans",
-    sector: "Wholesale & Trade",
-    image: mjsTradersLogo,
   },
   {
     name: "PocketShop",
@@ -152,14 +144,6 @@ export const DEFAULT_SERVICES: OvsService[] = [
     tags: ["Online Stores", "Headless & Shopify", "Cart CRO"],
   },
   {
-    title: "Admin Dashboards",
-    art: "code",
-    image: "/service-dashboard.webp",
-    time: "2 to 4 weeks",
-    text: "Custom role-based admin dashboards with real-time analytics, reporting, and intuitive workflow management.",
-    tags: ["Admin Dashboards", "Real-Time Analytics", "Role-Based Access"],
-  },
-  {
     title: "WordPress & Shopify Development",
     art: "site",
     image: "/service-wordpress-shopify.webp",
@@ -190,6 +174,14 @@ export const DEFAULT_SERVICES: OvsService[] = [
     time: "1 to 3 weeks",
     text: "Modern high-converting landing pages, website redesigns, speed optimization, and ongoing maintenance.",
     tags: ["Landing Pages", "Website Redesign", "Speed & Maintenance"],
+  },
+  {
+    title: "Admin Dashboards",
+    art: "code",
+    image: "/service-dashboard.webp",
+    time: "2 to 4 weeks",
+    text: "Custom role-based admin dashboards with real-time analytics, reporting, and intuitive workflow management.",
+    tags: ["Admin Dashboards", "Real-Time Analytics", "Role-Based Access"],
   },
 ]
 
