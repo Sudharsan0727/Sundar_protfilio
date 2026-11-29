@@ -246,7 +246,6 @@ export default function ContactWithGlobe({
   city = "Tirunelveli, Tamilnadu",
   timeZone = "Asia/Kolkata",
   coordinates = [77.7567, 8.7139],
-  availability = "Available for new projects",
   responseTime = "Replies within 24 hours",
   socials = [],
   services = DEFAULT_SERVICES,
@@ -329,10 +328,6 @@ export default function ContactWithGlobe({
             <GlobeWireframe className="ovs-ct-globe-art" focus={coordinates} initialRotation={[-coordinates[0], -15]} />
 
             <div className="ovs-ct-intro">
-              <span className="ovs-ct-pill">
-                <span className="ovs-ct-dot" aria-hidden="true" />
-                {availability}
-              </span>
               <Kicker n="07" text={kicker} />
               <span id={`${uid}-h`}>
                 <Split text={title} className="ovs-h2" />

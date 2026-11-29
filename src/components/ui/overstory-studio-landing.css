@@ -608,19 +608,19 @@
 .ovs-root[data-photo] .ovs-copy::before {
     content: "";
     position: absolute;
-    left: -14%;
-    right: -14%;
-    top: -24%;
-    bottom: -26%;
+    left: -18%;
+    right: -18%;
+    top: -28%;
+    bottom: -30%;
     z-index: -1;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(220, 233, 246, .66), rgba(220, 233, 246, .34) 58%, rgba(220, 233, 246, 0));
-    filter: blur(14px);
+    background: radial-gradient(closest-side, rgba(244, 246, 240, .86), rgba(228, 236, 232, .56) 62%, rgba(220, 233, 246, 0));
+    filter: blur(16px);
     pointer-events: none
 }
 
 .ovs-root[data-photo][data-scheme="dark"] .ovs-copy::before {
-    background: radial-gradient(closest-side, rgba(18, 22, 52, .6), rgba(18, 22, 52, .3) 58%, rgba(18, 22, 52, 0))
+    background: radial-gradient(closest-side, rgba(10, 15, 22, .84), rgba(12, 18, 32, .54) 62%, rgba(18, 22, 52, 0))
 }
 
 .ovs-status {
@@ -6913,11 +6913,11 @@ html.ovs-has-cursor * {
 .ovs-why {
     position: relative;
     overflow: hidden;
-    background: var(--ovs-bg, #f7f8f5);
-    color: var(--ovs-ink, #141a13);
+    background: var(--ovs-paper);
+    color: var(--ovs-ink);
     font-family: var(--ovs-sans);
     padding: clamp(72px, 8.5vw, 124px) 0;
-    border-top: 1px solid var(--ovs-line, rgba(20, 26, 19, 0.08));
+    border-top: 1px solid var(--ovs-line);
 }
 
 .ovs-why::before {
@@ -6970,24 +6970,24 @@ html.ovs-has-cursor * {
     font-size: clamp(16px, 1.35vw, 19px);
     line-height: 1.6;
     font-weight: 500;
-    color: var(--ovs-ink, #141a13);
+    color: var(--ovs-ink);
 }
 
 .ovs-why-sub {
     margin: 0;
     font-size: 15px;
     line-height: 1.65;
-    color: var(--ovs-muted, #4f584d);
+    color: var(--ovs-ink2);
 }
 
 .ovs-why-cta-box {
     margin-top: 8px;
     padding: 24px 26px;
     border-radius: 22px;
-    background: var(--ovs-ink, #141a13);
-    color: var(--ovs-bg, #f7f8f5);
+    background: var(--ovs-forest);
+    color: #edf1e6;
     border: 1px solid color-mix(in srgb, var(--ovs-accent, #22c55e) 28%, transparent);
-    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.22);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -6999,7 +6999,7 @@ html.ovs-has-cursor * {
     font-size: 16px;
     line-height: 1.5;
     font-weight: 500;
-    color: var(--ovs-bg, #f7f8f5);
+    color: #edf1e6;
 }
 
 .ovs-why-cards {
@@ -7012,9 +7012,9 @@ html.ovs-has-cursor * {
     position: relative;
     padding: 24px 24px 26px;
     border-radius: 22px;
-    background: color-mix(in srgb, var(--ovs-bg, #ffffff) 60%, var(--ovs-surface, rgba(20, 26, 19, 0.04)));
-    border: 1px solid var(--ovs-line, rgba(20, 26, 19, 0.1));
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+    background: var(--ovs-card);
+    border: 1px solid var(--ovs-line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -7044,7 +7044,7 @@ html.ovs-has-cursor * {
 .ovs-why-card:hover {
     transform: translateY(-4px);
     border-color: var(--ovs-accent, #22c55e);
-    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.14);
 }
 
 .ovs-why-card-top {
@@ -7070,7 +7070,7 @@ html.ovs-has-cursor * {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--ovs-muted, #6b7268);
+    color: var(--ovs-ink2);
 }
 
 .ovs-why-card-title {
@@ -7079,14 +7079,14 @@ html.ovs-has-cursor * {
     line-height: 1.3;
     font-weight: 600;
     letter-spacing: -0.015em;
-    color: var(--ovs-ink, #141a13);
+    color: var(--ovs-ink);
 }
 
 .ovs-why-card-desc {
     margin: 0;
     font-size: 14.5px;
     line-height: 1.62;
-    color: var(--ovs-muted, #4f584d);
+    color: var(--ovs-ink2);
 }
 
 @media (max-width: 960px) {

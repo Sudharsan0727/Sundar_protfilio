@@ -11,52 +11,52 @@ interface TestimonialItem {
 
 const TESTIMONIALS: TestimonialItem[] = [
   {
-    name: "Arjun Mehta",
-    role: "CTO, FinTech Sol",
+    name: "Karthik Subramanian",
+    role: "Founder, DAC Developers",
     quote:
-      "Their ability to translate complex financial logic into a seamless user interface is unmatched. They exceeded our expectations.",
+      "VayalCode redesigned our real estate website with a sharp focus on property inquiries. Lead quality and site speed improved from week one.",
     rating: 5,
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Arjun",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Karthik",
   },
   {
-    name: "Sarah Jenkins",
-    role: "Director, Orbit",
+    name: "Ananya Krishnan",
+    role: "Co-Founder, Haha Toys",
     quote:
-      "The team delivered our SaaS platform 2 weeks ahead of schedule. The code quality is pristine and scalable.",
+      "Our D2C toy store went from slow and cluttered to effortless to browse. Checkout drop-offs fell noticeably right after launch.",
     rating: 5,
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=SarahJ",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ananya",
   },
   {
-    name: "Michael Chen",
-    role: "Founder, Nexus",
+    name: "Vikram Negi",
+    role: "Director, Indian Mountain Rovers",
     quote:
-      "We needed a complete rebrand and digital overhaul. They provided a vision that transformed our market presence.",
-    rating: 4.8,
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=MichaelC",
-  },
-  {
-    name: "Priya Sharma",
-    role: "VP Marketing, Lux",
-    quote:
-      "Their understanding of modern aesthetics and user behavior is top-tier. Our conversion rates doubled post-launch.",
-    rating: 5,
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya",
-  },
-  {
-    name: "David Ross",
-    role: "CEO, Civic Tech",
-    quote:
-      "A true partner in every sense. They didn't just build what we asked for, they improved upon our core ideas.",
-    rating: 5,
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
-  },
-  {
-    name: "Elena Rodriguez",
-    role: "Product Lead, Pulse",
-    quote:
-      "Exceptional communication and technical prowess. The easiest agency collaboration I've had in 10 years.",
+      "They captured the spirit of our Himalayan expeditions while making trip discovery and booking inquiries smooth on mobile.",
     rating: 4.9,
-    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Elena",
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Vikram",
+  },
+  {
+    name: "Meera Nair",
+    role: "Brand Lead, Sparo Living",
+    quote:
+      "Thoughtful layouts, crisp product storytelling, and direct communication throughout. Every detail matched our brand tone.",
+    rating: 5,
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Meera",
+  },
+  {
+    name: "Divya Rajendran",
+    role: "Founder, Vive Beauty Care",
+    quote:
+      "Combining our storefront updates with Meta Ads brought consistent daily orders and a much stronger return on ad spend.",
+    rating: 5,
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Divya",
+  },
+  {
+    name: "Senthil Kumar",
+    role: "Director, Ampere's Academy",
+    quote:
+      "Clear course structure, fast pages, and reliable support even after launch. Parents and students find everything in seconds.",
+    rating: 4.9,
+    image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Senthil",
   },
 ]
 

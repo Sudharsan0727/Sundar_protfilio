@@ -173,11 +173,11 @@ export default function OverstoryStudioLanding({
   React.useEffect(() => {
     if (still) return
     const lenis = new Lenis({
-      duration: 1.65,
+      duration: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.48,
-      touchMultiplier: 0.85,
+      wheelMultiplier: 1.1,
+      touchMultiplier: 1.2,
     })
     lenisRef.current = lenis
     lenis.on("scroll", ScrollTrigger.update)
@@ -229,7 +229,7 @@ export default function OverstoryStudioLanding({
       setMenu(false)
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       if (!reduced && lenisRef.current) {
-        lenisRef.current.scrollTo(el as HTMLElement, { duration: 1.35 })
+        lenisRef.current.scrollTo(el as HTMLElement, { duration: 0.8 })
       } else {
         el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
       }
