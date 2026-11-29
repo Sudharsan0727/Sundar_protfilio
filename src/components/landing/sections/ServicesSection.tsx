@@ -28,10 +28,11 @@ const CARD_PILLS: Record<OvsServiceArt, { label: string; bg: string }> = {
 const CARD_THEMES = [
   { base: "#062111", halo: "#22c55e" }, // 01: Web Development (Emerald Green)
   { base: "#8c3203", halo: "#fb923c" }, // 02: E-Commerce (Burnt Orange)
-  { base: "#3b1575", halo: "#a855f7" }, // 03: WordPress, Shopify & Dashboards (Royal Purple)
-  { base: "#690c17", halo: "#f43f5e" }, // 04: Meta Ads Campaigns (Crimson Red)
-  { base: "#472510", halo: "#f59e0b" }, // 05: SEO & Digital Growth (Warm Bronze)
-  { base: "#15325b", halo: "#38bdf8" }, // 06: Landing Page & Website Redesign (Cobalt Blue)
+  { base: "#3b1575", halo: "#a855f7" }, // 03: Admin Dashboards (Royal Purple)
+  { base: "#063b36", halo: "#2dd4bf" }, // 04: WordPress & Shopify Development (Teal Mint)
+  { base: "#690c17", halo: "#f43f5e" }, // 05: Meta Ads Campaigns (Crimson Red)
+  { base: "#472510", halo: "#f59e0b" }, // 06: SEO & Digital Growth (Warm Bronze)
+  { base: "#15325b", halo: "#38bdf8" }, // 07: Landing Page & Website Redesign (Cobalt Blue)
 ]
 
 export function ServicesSection({

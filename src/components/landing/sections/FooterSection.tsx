@@ -22,8 +22,8 @@ interface FooterSectionProps {
 export function FooterSection({
   brand,
   columns,
-  city = "San Francisco & Remote",
-  timeZone = "America/Los_Angeles",
+  city = "Tirunelveli, Tamilnadu",
+  timeZone = "Asia/Kolkata",
   note = "Websites · E-Commerce · Software · Digital Marketing.",
   email,
   mail,

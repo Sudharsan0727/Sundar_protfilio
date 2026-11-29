@@ -18,7 +18,6 @@ import completeCareLogo from "../../Img/Clients_logos/completecare.webp"
 import dacLogo from "../../Img/Clients_logos/dac.webp"
 import hahaToysLogo from "../../Img/Clients_logos/haha-toys.webp"
 import indianMountainRoversLogo from "../../Img/Clients_logos/indian-mountain-rovers.webp"
-import infletioLogo from "../../Img/Clients_logos/infletio-consulting-logo.webp"
 import mjsTradersLogo from "../../Img/Clients_logos/mjstraders.webp"
 import pocketShopLogo from "../../Img/Clients_logos/pocketshop.webp"
 import rmkLogo from "../../Img/Clients_logos/rmk.webp"
@@ -31,7 +30,6 @@ export const DEFAULT_LINKS: OvsLink[] = [
   { label: "Meta Ads", href: "#meta-ads" },
   { label: "Showcase", href: "#showcase" },
   { label: "Projects", href: "/projects" },
-  { label: "Pricing", href: "#pricing" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ]
@@ -79,13 +77,6 @@ export const DEFAULT_LOGOS: OvsLogo[] = [
     type: "sans",
     sector: "Travel & Expeditions",
     image: indianMountainRoversLogo,
-  },
-  {
-    name: "Infletio Consulting",
-    mark: "slash",
-    type: "heavy",
-    sector: "Business Consulting",
-    image: infletioLogo,
   },
   {
     name: "MJS Traders",
@@ -138,7 +129,7 @@ export const DEFAULT_MANIFESTO = {
 
 export const DEFAULT_STATS: OvsStat[] = [
   { value: 150, suffix: "+", label: "websites & custom platforms delivered" },
-  { value: 45, prefix: "₹", suffix: "M+", label: "client revenue generated across channels" },
+  { value: 100, suffix: "+", label: "happy clients" },
   { value: 4, suffix: "x", label: "average conversion rate improvement" },
   { value: 4.9, decimals: 1, suffix: "/5", label: "client satisfaction rating across all projects" },
 ]
@@ -161,12 +152,20 @@ export const DEFAULT_SERVICES: OvsService[] = [
     tags: ["Online Stores", "Headless & Shopify", "Cart CRO"],
   },
   {
-    title: "WordPress, Shopify & Admin Dashboards",
+    title: "Admin Dashboards",
     art: "code",
     image: "/service-dashboard.webp",
     time: "2 to 4 weeks",
-    text: "Custom WordPress themes, Shopify storefronts, and role-based admin dashboards with real-time analytics.",
-    tags: ["WordPress", "Shopify", "Admin Dashboards"],
+    text: "Custom role-based admin dashboards with real-time analytics, reporting, and intuitive workflow management.",
+    tags: ["Admin Dashboards", "Real-Time Analytics", "Role-Based Access"],
+  },
+  {
+    title: "WordPress & Shopify Development",
+    art: "site",
+    image: "/service-wordpress-shopify.webp",
+    time: "2 to 4 weeks",
+    text: "Custom WordPress websites and Shopify online stores with custom themes, plugin integration, and SEO optimization.",
+    tags: ["WordPress", "Shopify", "Speed & SEO"],
   },
   {
     title: "Meta Ads Campaigns & Performance Growth",
@@ -389,7 +388,6 @@ export const DEFAULT_FOOTER = {
         { label: "All Projects", href: "/projects" },
         { label: "Our Process", href: "#process" },
         { label: "Testimonials", href: "#testimonials" },
-        { label: "Pricing Plans", href: "#pricing" },
       ],
     },
     {
@@ -401,7 +399,7 @@ export const DEFAULT_FOOTER = {
       ],
     },
   ],
-  city: "San Francisco & Remote",
-  timeZone: "America/Los_Angeles",
+  city: "Tirunelveli, Tamilnadu",
+  timeZone: "Asia/Kolkata",
   note: "Websites · E-Commerce · Software · Digital Marketing.",
 }

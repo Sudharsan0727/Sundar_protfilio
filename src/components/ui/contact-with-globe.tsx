@@ -205,7 +205,6 @@ export type ContactPayload = {
   phone: string
   company: string
   services: string[]
-  budget: string
   message: string
 }
 
@@ -227,13 +226,11 @@ interface ContactWithGlobeProps {
   responseTime?: string
   socials?: ContactSocial[]
   services?: string[]
-  budgets?: string[]
   /** Called with the validated form. Return/resolve `false` or throw to show an error. Without it the form opens the visitor's mail app. */
   onSubmit?: (data: ContactPayload) => unknown
 }
 
 const DEFAULT_SERVICES = ["Website", "E-Commerce", "Web App", "UI/UX Design", "Marketing", "Something else"]
-const DEFAULT_BUDGETS = ["Under ₹25k", "₹25k – ₹75k", "₹75k – ₹2L", "₹2L+"]
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
 
 type Errors = Partial<Record<"name" | "email" | "message" | "services", string>>
@@ -246,19 +243,17 @@ export default function ContactWithGlobe({
   copied = false,
   onCopyEmail,
   phone,
-  city = "San Francisco & Remote",
-  timeZone = "America/Los_Angeles",
-  coordinates = [-122.42, 37.77],
+  city = "Tirunelveli, Tamilnadu",
+  timeZone = "Asia/Kolkata",
+  coordinates = [77.7567, 8.7139],
   availability = "Available for new projects",
   responseTime = "Replies within 24 hours",
   socials = [],
   services = DEFAULT_SERVICES,
-  budgets = DEFAULT_BUDGETS,
   onSubmit,
 }: ContactWithGlobeProps) {
   const uid = React.useId().replace(/:/g, "")
   const [picked, setPicked] = React.useState<string[]>([])
-  const [budget, setBudget] = React.useState(budgets[1] ?? budgets[0] ?? "")
   const [form, setForm] = React.useState({ name: "", email: "", phone: "", company: "", message: "" })
   const [errors, setErrors] = React.useState<Errors>({})
   const [status, setStatus] = React.useState<"idle" | "sending" | "sent" | "failed">("idle")
@@ -292,7 +287,7 @@ export default function ContactWithGlobe({
       document.getElementById(target)?.focus()
       return
     }
-    const payload: ContactPayload = { ...form, services: picked, budget }
+    const payload: ContactPayload = { ...form, services: picked }
     setStatus("sending")
     try {
       if (onSubmit) {
@@ -305,7 +300,6 @@ export default function ContactWithGlobe({
           payload.phone ? `Phone / WhatsApp: ${payload.phone}` : "",
           payload.company ? `Company: ${payload.company}` : "",
           `Services: ${payload.services.join(", ")}`,
-          `Budget: ${payload.budget}`,
           "",
           payload.message,
         ]
@@ -466,19 +460,6 @@ export default function ContactWithGlobe({
                     <input id={`${uid}-company`} type="text" autoComplete="organization" value={form.company} onChange={set("company")} placeholder="Company or brand name" />
                   </Field>
                 </div>
-
-                {budgets.length ? (
-                  <fieldset className="ovs-ct-field">
-                    <legend>Budget</legend>
-                    <div className="ovs-ct-seg" role="radiogroup" aria-label="Budget">
-                      {budgets.map((b) => (
-                        <button key={b} type="button" role="radio" aria-checked={budget === b} data-on={budget === b ? "" : undefined} onClick={() => setBudget(b)}>
-                          {b}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-                ) : null}
 
                 <Field id={`${uid}-message`} label="Project details" required error={errors.message}>
                   <textarea id={`${uid}-message`} rows={5} value={form.message} onChange={set("message")} placeholder="What are you building, what does success look like, and when do you need it?" aria-invalid={!!errors.message} aria-describedby={errors.message ? `${uid}-message-e` : undefined} />

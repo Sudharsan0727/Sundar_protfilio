@@ -23,7 +23,6 @@ import {
   DEFAULT_LINKS,
   DEFAULT_LOGOS,
   DEFAULT_MANIFESTO,
-  DEFAULT_PLANS,
   DEFAULT_QUOTES,
   DEFAULT_SERVICES,
   DEFAULT_STATS,
@@ -38,7 +37,6 @@ import { FooterSection } from "../landing/sections/FooterSection"
 import { HeroSection } from "../landing/sections/HeroSection"
 import { ManifestoSection } from "../landing/sections/ManifestoSection"
 import { Navbar } from "../landing/sections/Navbar"
-import { PricingSection } from "../landing/sections/PricingSection"
 import { ProcessSection } from "../landing/sections/ProcessSection"
 import { QuotesSection } from "../landing/sections/QuotesSection"
 import { ServicesSection } from "../landing/sections/ServicesSection"
@@ -107,12 +105,10 @@ export default function OverstoryStudioLanding({
   work,
   process,
   quotes = DEFAULT_QUOTES as OvsQuote[],
-  pricing,
   faq,
   cta = DEFAULT_CTA,
   footer = DEFAULT_FOOTER,
   email = "hello@vayalcode.com",
-  currency = "₹",
   season = "summer",
   photo = OVS_PHOTO,
   seed = 7,
@@ -142,14 +138,6 @@ export default function OverstoryStudioLanding({
     steps: process?.steps || DEFAULT_STEPS,
   }
 
-  const pc = pricing === null ? null : {
-    kicker: pricing?.kicker || "Engagement Models",
-    title: pricing?.title || "Transparent pricing. No hidden fees or surprises.",
-    text: pricing?.text || "Every project starts with a detailed discovery consultation and a written proposal.",
-    plans: pricing?.plans || (DEFAULT_PLANS as OvsPlan[]),
-    quarterlyNote: pricing?.quarterlyNote || "Save 10%",
-  }
-
   const ft = footer === null ? null : {
     columns: footer?.columns || DEFAULT_FOOTER.columns,
     city: footer?.city || DEFAULT_FOOTER.city,
@@ -166,7 +154,6 @@ export default function OverstoryStudioLanding({
   const [photoFail, setPhotoFail] = React.useState(false)
   const usePhoto = !!photo && !photoFail
   const [active, setActive] = React.useState("")
-  const [quarterly, setQuarterly] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
   const [mail, setMail] = React.useState("")
   const [mailState, setMailState] = React.useState("idle" as "idle" | "sending" | "done" | "error" | "invalid")
@@ -807,23 +794,6 @@ export default function OverstoryStudioLanding({
           photo={photo}
           onBookCall={onBook ? book("shade") : undefined}
         />
-
-        {/* -------------------------------------------------------- pricing */}
-        {pc ? (
-          <PricingSection
-            kicker={pc.kicker}
-            title={pc.title}
-            text={pc.text}
-            quarterlyNote={pc.quarterlyNote}
-            plans={pc.plans}
-            currency={currency}
-            still={still}
-            quarterly={quarterly}
-            uid={uid}
-            onToggleQuarterly={setQuarterly}
-            onBookPlan={(planName) => book("plan:" + planName)}
-          />
-        ) : null}
 
         {/* --------------------------------------------------- testimonials */}
         <TestimonialsSection onReviewClick={go("#contact")} />

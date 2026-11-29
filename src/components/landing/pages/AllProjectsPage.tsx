@@ -10,7 +10,6 @@ import sparoLivingImg from "@/Img/Projects/sparoliving.webp"
 import viveImg from "@/Img/Projects/Vive.webp"
 import completeCareLogo from "@/Img/Clients_logos/completecare.webp"
 import treowLogo from "@/Img/Clients_logos/treow.webp"
-import infletioLogo from "@/Img/Clients_logos/infletio-consulting-logo.webp"
 import amperesAcademyLogo from "@/Img/Clients_logos/ampere's acadamy.webp"
 import rmkLogo from "@/Img/Clients_logos/rmk.webp"
 import pocketShopLogo from "@/Img/Clients_logos/pocketshop.webp"
@@ -106,18 +105,6 @@ const ALL_PROJECTS: ProjectEntry[] = [
     isLogo: true,
     liveUrl: "https://www.treow.com.au/",
     highlights: ["Corporate Web", "Brand Positioning", "Fast Performance"],
-  },
-  {
-    id: "infletio-consulting",
-    title: "Infletio Consulting",
-    category: "Consulting",
-    year: "2025",
-    description:
-      "Elite startup recruiting and advisory platform crafted to showcase specialized talent networks and drive high-value founder inquiries.",
-    image: infletioLogo,
-    isLogo: true,
-    liveUrl: "https://infletio.com/",
-    highlights: ["Startup Recruiting", "Conversion UI", "Technical SEO"],
   },
   {
     id: "amperes-academy",
