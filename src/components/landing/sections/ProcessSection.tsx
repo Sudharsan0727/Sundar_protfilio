@@ -30,7 +30,6 @@ export function ProcessSection({ kicker, title, steps, seed, uid }: ProcessSecti
                 <p className="ovs-step-k">
                   <span>0{i + 1}</span>
                   <b>{s.name}</b>
-                  <em>{s.when}</em>
                 </p>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
